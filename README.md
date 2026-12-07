@@ -1,128 +1,69 @@
-# 机器学习实战（二）· 课程完成率预测数据集构建
+# Malearning · 机器学习项目实战代码仓库
 
-基于用户档案与课程行为数据，构建用于预测**在线课程学习完成率**（`finish_status`：1 完成 / 0 未完成）的候选数据集，完成数据盘点、质量清洗、多源整合、EDA 支撑与多套候选数据集生成。
+课程「机器学习」两个实验的完整代码与运行说明。两个实验共用同一套依赖版本（见表 1），
+各自独立成目录，克隆后按各自 `README.md` 即可复现全部结果。
 
-本仓库只托管**数据处理代码与运行说明**，原始数据与生成结果均不入库（见 `.gitignore`）。
-
-## 一、目录结构
+## 一、仓库结构
 
 ```
-ml-course-completion/
-├── data_process/
-│   ├── make_dataset.py      # 数据清洗、多源整合、生成候选数据集 A–E
-│   └── fields_desc.md       # 字段说明与数据集定义
-├── raw_data/                # 原始数据（自行放置，不入库）
-│   ├── user_info.csv
-│   └── course_behavior.csv
-├── output_dataset/          # 脚本输出（不入库，可随时重新生成）
-├── requirements.txt
-├── .gitignore
-└── README.md
+Malearning/
+├── bike_demand_project/          # 实验一：城市共享单车短时需求量预测
+│   ├── code/                     # 采集、预处理、建模评估、报告生成
+│   ├── data/                     # 三份原始数据（订单 / 气象 / 片区）
+│   ├── outputs/                  # 指标、预测结果、5 张实验图
+│   ├── report/                   # 开题报告、实验报告
+│   ├── requirements.txt
+│   └── README.md
+└── course_completion_project/    # 实验二：在线课程学习完成率预测（数据集构建）
+    ├── code/                     # 清洗、多源整合、生成候选数据集 A—E
+    ├── data/                     # 原始数据（课程方提供，不入库）
+    ├── outputs/                  # 各数据集划分与汇总（不入库，可重跑）
+    ├── report/                   # 实验报告
+    ├── requirements.txt
+    └── README.md
 ```
 
-## 二、环境依赖
+## 二、两个实验的分工
 
-Python 3.9 及以上。
+表 1  实验一览
+
+| 项目 | 实验一 | 实验二 |
+| --- | --- | --- |
+| 业务背景 | 共享单车车辆调度 | 在线学习预警 |
+| 任务类型 | 时序回归（预测片区未来一小时租借量） | 二分类（预测学员是否完成课程） |
+| 数据来源 | 订单、气象、片区属性三源，按“时间 + 片区”融合 | 用户档案、课程行为两源，按 `user_id` 融合 |
+| 主要工作 | 数据采集、特征工程、四模型对比与误差分析 | 数据清洗、缺失分流、五套候选数据集生成 |
+| 入口脚本 | `code/data_collect.py` → `code/preprocess.py` → `code/train_eval.py` | `code/preprocess.py` |
+| 核心产物 | 测试集 MAE 2.061 辆、R² 0.784（LightGBM） | `outputs/dataset_summary.csv`、`split_record.json` |
+
+## 三、运行环境
+
+两个实验的 `requirements.txt` 保持一致：pandas 2.2.3、numpy 1.26.4、scikit-learn 1.4.0、
+matplotlib 3.8.4、python-docx 1.1.2；实验一另需 XGBoost 3.4.1 与 LightGBM 4.7.0，
+实验二另需 imbalanced-learn 0.12.3（仅用于 SMOTE）。Python 3.10—3.12 均可。
+
+## 四、快速开始
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # macOS / Linux
+git clone https://github.com/lllg123/Malearning.git
+cd Malearning
 
+# 实验一
+cd bike_demand_project
 pip install -r requirements.txt
-```
+python code/data_collect.py
+python code/preprocess.py
+python code/train_eval.py
 
-`requirements.txt` 中 `imbalanced-learn` 仅用于生成 Dataset-D（SMOTE）。未安装时脚本会自动跳过 D，其余数据集正常生成。
-
-## 三、原始数据要求
-
-把两份 csv 放到 `raw_data/` 目录：
-
-| 文件 | 必需字段 | 说明 |
-| --- | --- | --- |
-| `user_info.csv` | `user_id, gender, age, education, register_time, device_type` | 用户档案，`user_id` 唯一 |
-| `course_behavior.csv` | `user_id, course_id, watch_duration, submit_homework, join_discuss, finish_status, learn_date` | 课程行为，含目标标签 |
-
-字段缺失会在启动时直接报错并列出缺哪几列，不会静默产出空表。
-
-## 四、运行
-
-```bash
-python data_process/make_dataset.py
-```
-
-可选参数：
-
-```bash
-python data_process/make_dataset.py --raw-dir raw_data --out-dir output_dataset
-```
-
-脚本按 `读取 → 清洗 → 合并 → 生成 A–E → 写汇总` 五步执行，结束时在终端打印各数据集样本量与正样本占比。
-
-## 五、清洗规则
-
-| 问题 | 处理 | 依据 |
-| --- | --- | --- |
-| `course_behavior` 完全重复记录 | 去重 | 同一 user-course 重复采集属冗余 |
-| `user_info.age` 缺失 | 删除该用户 | age 为重要特征，无法可靠填补 |
-| `user_info.education` 缺失 | 填 `unknown` | 保留样本，另设 Dataset-B 做敏感性对照 |
-| `watch_duration` 为负 | 置 0 | 采集异常，负时长无业务含义 |
-| 行为表 `user_id` 在用户表不存在 | 剔除 | 游客/测试账号无用户属性，无法建模 |
-| 时间字段 | 统一转 `datetime` | 供 Dataset-E 时间切分 |
-
-每个环节的处理条数都会写入 `output_dataset/split_record.json` 的 `clean_stats`，可直接引用到报告。
-
-## 六、候选数据集设计
-
-| 数据集 | 构造方式 | 设计意图 |
-| --- | --- | --- |
-| A | 全量样本，保留 `education=unknown`，不采样，随机 8:2 | 基线参照，含全部噪声 |
-| B | 剔除 `education=unknown`，不采样，随机 8:2 | 去低质量样本后的基础集 |
-| C | B 上对负样本随机欠采样至 1:1，随机 8:2 | 消除类别不平衡，代价是丢样本 |
-| D | B 上对正样本 SMOTE 至 1:1，随机 8:2 | 保留全部负样本，合成正样本 |
-| E | B 按 `learn_date` 时间 8:2 切分（前 80% 训练） | 模拟线上预测，检验时序漂移下的泛化 |
-
-随机划分统一 `random_state=42`、`test_size=0.2`、按标签分层。
-
-**主用数据集为 B 与 E**：B 用于模型基础性能对比，E 用于抗时间漂移验证。C、D 作为不平衡处理的对照实验。
-
-## 七、输出文件
-
-| 文件 | 内容 |
-| --- | --- |
-| `dataset_a_train.csv` / `dataset_a_test.csv` | Dataset-A 划分结果 |
-| `dataset_b.csv` | Dataset-B 全量 |
-| `dataset_b_train.csv` / `dataset_b_test.csv` | Dataset-B 划分结果 |
-| `dataset_c_train.csv` / `dataset_c_test.csv` | Dataset-C 划分结果 |
-| `dataset_d_train.csv` / `dataset_d_test.csv` | Dataset-D 划分结果（无 `user_id`、`learn_date`） |
-| `dataset_e_train.csv` / `dataset_e_test.csv` | Dataset-E 按时间切分 |
-| `split_record.json` | 清洗统计、样本量、正样本占比、划分方式与切分时间点 |
-| `dataset_summary.csv` | 汇总表，可直接贴进实验报告 |
-
-所有 csv 以 `utf-8-sig` 写出，Excel 直接双击不乱码。
-
-## 八、复现步骤
-
-```bash
-git clone <本仓库地址>
-cd ml-course-completion
+# 实验二
+cd ../course_completion_project
 pip install -r requirements.txt
-# 将 user_info.csv、course_behavior.csv 放入 raw_data/
-python data_process/make_dataset.py
+# 将课程提供的 user_info.csv、course_behavior.csv 放入 data/
+python code/preprocess.py
 ```
 
-输出目录中的 `dataset_summary.csv` 应能复现报告中各数据集的样本量与正样本占比；若数字不一致，先核对原始数据版本与清洗统计。
+## 五、数据与复现说明
 
-## 九、读取示例
-
-```python
-import pandas as pd
-
-train = pd.read_csv("output_dataset/dataset_b_train.csv")
-test = pd.read_csv("output_dataset/dataset_b_test.csv")
-
-X_train = train.drop(columns=["user_id", "learn_date", "finish_status"])
-y_train = train["finish_status"]
-```
-
-类别列（`gender`、`education`、`device_type`）保持原始字符串，编码方式留给建模阶段决定，避免在数据集层固化编码口径。
+- 实验一的三份原始数据随仓库提供，`data_collect.py` 内置固定随机种子，数据可完全重建。
+- 实验二的原始数据由课程方提供，受使用范围限制不入库，放入 `data/` 后运行脚本即可生成全部数据集。
+- 两个实验的随机种子均固定为 42，重复运行结果一致；报告中引用的数字均来自 `outputs/` 下的产物文件。

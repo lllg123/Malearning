@@ -1,27 +1,10 @@
-#!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""机器学习实战项目（二）· 数据集构建脚本
+"""
+数据清洗、多源整合与候选数据集构建
+输入：data/user_info.csv、data/course_behavior.csv
+输出：outputs/dataset_a~e_train/test.csv、outputs/dataset_summary.csv、outputs/split_record.json
 
-任务：基于用户特征预测在线课程学习完成率（finish_status）
-
-输入（默认 raw_data/ 目录）：
-    user_info.csv        用户档案：user_id, gender, age, education, register_time, device_type
-    course_behavior.csv  课程行为：user_id, course_id, watch_duration, submit_homework,
-                         join_discuss, finish_status, learn_date
-
-输出（默认 output_dataset/ 目录）：
-    dataset_a_train.csv / dataset_a_test.csv   全量样本，含 education=unknown，随机 8:2
-    dataset_b.csv                              dataset_b 全量
-    dataset_b_train.csv / dataset_b_test.csv   剔除 unknown，随机 8:2
-    dataset_c_train.csv / dataset_c_test.csv   负样本欠采样至 1:1，随机 8:2
-    dataset_d_train.csv / dataset_d_test.csv   正样本 SMOTE 至 1:1，随机 8:2
-    dataset_e_train.csv / dataset_e_test.csv   按 learn_date 时间 8:2 切分
-    split_record.json                          各数据集样本量与划分记录
-    dataset_summary.csv                        汇总表，可直接贴进实验报告
-
-用法：
-    python data_process/make_dataset.py
-    python data_process/make_dataset.py --raw-dir raw_data --out-dir output_dataset
+任务：基于用户特征预测在线课程学习完成率（finish_status：1 完成 / 0 未完成）
 """
 
 from __future__ import annotations
@@ -33,6 +16,10 @@ from pathlib import Path
 
 import pandas as pd
 from sklearn.model_selection import train_test_split
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+OUT_DIR = BASE_DIR / "outputs"
 
 TARGET = "finish_status"
 RANDOM_STATE = 42
@@ -60,7 +47,7 @@ def load_raw(raw_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     if missing:
         sys.exit(
             "缺少原始数据文件：\n  " + "\n  ".join(missing)
-            + "\n请把 user_info.csv 和 course_behavior.csv 放进 raw_data/ 目录后重试。"
+            + "\n请把 user_info.csv 和 course_behavior.csv 放进 data/ 目录后重试。"
         )
 
     df_user = pd.read_csv(user_path)
@@ -179,7 +166,11 @@ def undersample_negative(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def smote_positive(df: pd.DataFrame) -> pd.DataFrame | None:
-    """对正样本做 SMOTE 过采样到 1:1。类别列编码为整数→重采样→还原。"""
+    """对正样本做 SMOTE 过采样到 1:1。
+
+    类别列先编码为整数再重采样，结束后还原为原始类别；course_id 不参与插值，
+    按特征空间最近的真实样本回填，保证 Dataset-D 与 Dataset-B 的列结构可比。
+    """
     try:
         from imblearn.over_sampling import SMOTE
     except ImportError:
@@ -193,8 +184,10 @@ def smote_positive(df: pd.DataFrame) -> pd.DataFrame | None:
         maps[c] = list(work[c].cat.categories)
         work[c] = work[c].cat.codes.astype("int64")
 
-    feat_cols = [c for c in work.columns if c not in ("user_id", TARGET)]
-    X, y = work[feat_cols], work[TARGET]
+    feat_cols = CAT_COLS + ["age", "watch_duration", "submit_homework", "join_discuss"]
+    feat_cols = [c for c in feat_cols if c in work.columns]
+    X = work[feat_cols].astype("float64")
+    y = work[TARGET]
 
     pos_n = int((y == 1).sum())
     neg_n = int((y == 0).sum())
@@ -214,7 +207,15 @@ def smote_positive(df: pd.DataFrame) -> pd.DataFrame | None:
         codes = out[c].round().clip(0, len(cats) - 1).astype("int64")
         out[c] = pd.Categorical.from_codes(codes, categories=cats).astype(str)
 
-    # 合成样本没有对应的真实用户与学习时间，D 只输出特征列 + 标签
+    # course_id 是标识而非可插值变量：合成样本取特征空间最近的真实样本所属课程
+    if "course_id" in df.columns:
+        from sklearn.neighbors import NearestNeighbors
+
+        nn = NearestNeighbors(n_neighbors=1).fit(X.to_numpy())
+        idx = nn.kneighbors(X_res.to_numpy(), return_distance=False).ravel()
+        out["course_id"] = df["course_id"].to_numpy()[idx]
+
+    # 合成样本没有对应的真实用户与学习时间，D 不输出 user_id、learn_date
     ordered = [c for c in CAT_COLS + ["age", "course_id", "watch_duration",
                                       "submit_homework", "join_discuss"] if c in out.columns]
     out = out[ordered + [TARGET]]
@@ -246,8 +247,8 @@ def pos_rate(df: pd.DataFrame) -> float:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="构建课程完成率预测的候选数据集")
-    parser.add_argument("--raw-dir", default="raw_data", help="原始 csv 所在目录")
-    parser.add_argument("--out-dir", default="output_dataset", help="数据集输出目录")
+    parser.add_argument("--raw-dir", default=str(DATA_DIR), help="原始 csv 所在目录")
+    parser.add_argument("--out-dir", default=str(OUT_DIR), help="数据集输出目录")
     args = parser.parse_args()
 
     raw_dir = Path(args.raw_dir)
