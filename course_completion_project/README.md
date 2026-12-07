@@ -16,7 +16,8 @@
 ```
 course_completion_project/
 ├── code/
-│   └── preprocess.py            # 清洗、多源整合、生成候选数据集 A—E
+│   ├── preprocess.py            # 清洗、多源整合、生成候选数据集 A—E
+│   └── gen_report.py            # 绘制图表、生成实验报告 docx
 ├── data/                        # 原始数据（课程方提供，不入库）
 │   ├── user_info.csv
 │   └── course_behavior.csv
@@ -38,6 +39,7 @@ course_completion_project/
 pip install -r requirements.txt
 
 python code/preprocess.py      # 1. 读取 + 清洗 + 整合 -> outputs/
+python code/gen_report.py      # 2. 出图 + 生成报告 -> outputs/fig_*.png、report/*.docx
 ```
 
 脚本按“读取 → 清洗 → 合并 → 生成 A—E → 写汇总”五步执行，结束时在终端打印各数据集样本量与正样本占比。
@@ -82,6 +84,8 @@ python code/preprocess.py --raw-dir data --out-dir outputs
 | `dataset_e_train.csv` / `dataset_e_test.csv` | Dataset-E 按时间切分 |
 | `dataset_summary.csv` | 汇总表，含各集样本量、训练/测试条数与正样本占比，可直接贴进实验报告 |
 | `split_record.json` | 清洗统计、数据集定义、划分方式与时间切分点 |
+| `fig_1 ~ fig_5 *.png` | 实验图表：数据集规模、正样本占比、学历/设备完成率、逐月完成率趋势 |
+| `report/实验报告_课程完成率预测.docx` | 实验报告，正文数字与图表均由 `outputs/` 产物生成 |
 
 所有 csv 以 `utf-8-sig` 写出，Excel 直接双击不乱码；类别列保持原始字符串，编码方式留给建模阶段决定。
 

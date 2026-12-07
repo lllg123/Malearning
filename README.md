@@ -33,8 +33,8 @@ Malearning/
 | 任务类型 | 时序回归（预测片区未来一小时租借量） | 二分类（预测学员是否完成课程） |
 | 数据来源 | 订单、气象、片区属性三源，按“时间 + 片区”融合 | 用户档案、课程行为两源，按 `user_id` 融合 |
 | 主要工作 | 数据采集、特征工程、四模型对比与误差分析 | 数据清洗、缺失分流、五套候选数据集生成 |
-| 入口脚本 | `code/data_collect.py` → `code/preprocess.py` → `code/train_eval.py` | `code/preprocess.py` |
-| 核心产物 | 测试集 MAE 2.061 辆、R² 0.784（LightGBM） | `outputs/dataset_summary.csv`、`split_record.json` |
+| 入口脚本 | `code/data_collect.py` → `code/preprocess.py` → `code/train_eval.py` → `code/gen_report.py` | `code/preprocess.py` → `code/gen_report.py` |
+| 核心产物 | 测试集 MAE 2.061 辆、R² 0.784（LightGBM） | `outputs/dataset_summary.csv`、`split_record.json`、实验报告 docx |
 
 ## 三、运行环境
 
@@ -60,6 +60,7 @@ cd ../course_completion_project
 pip install -r requirements.txt
 # 将课程提供的 user_info.csv、course_behavior.csv 放入 data/
 python code/preprocess.py
+python code/gen_report.py
 ```
 
 ## 五、数据与复现说明
