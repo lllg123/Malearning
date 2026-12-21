@@ -1,0 +1,84 @@
+{
+  "features": [
+    "age",
+    "watch_duration",
+    "submit_homework",
+    "join_discuss",
+    "gender",
+    "education",
+    "device_type",
+    "course_id"
+  ],
+  "num_cols": [
+    "age",
+    "watch_duration",
+    "submit_homework",
+    "join_discuss"
+  ],
+  "cat_cols": [
+    "gender",
+    "education",
+    "device_type",
+    "course_id"
+  ],
+  "categories": {
+    "gender": [
+      "女",
+      "男"
+    ],
+    "education": [
+      "大专",
+      "本科",
+      "硕士及以上",
+      "高中及以下"
+    ],
+    "device_type": [
+      "平板",
+      "手机",
+      "电脑"
+    ],
+    "course_id": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "C18",
+      "C19",
+      "C20"
+    ]
+  },
+  "threshold": 0.41,
+  "target": "finish_status",
+  "params": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 5
+  },
+  "metrics_b": {
+    "threshold": 0.41,
+    "accuracy": 0.8649,
+    "precision": 0.7497,
+    "recall": 0.8203,
+    "f1": 0.7834,
+    "auc": 0.9367,
+    "pr_auc": 0.8666,
+    "tn": 5133,
+    "fp": 675,
+    "fn": 443,
+    "tp": 2022
+  },
+  "trained_at": "2026-12-21 15:22:13"
+}

@@ -1,0 +1,818 @@
+{
+  "task": {
+    "target": "finish_status",
+    "features": [
+      "age",
+      "watch_duration",
+      "submit_homework",
+      "join_discuss",
+      "gender",
+      "education",
+      "device_type",
+      "course_id"
+    ],
+    "n_train_full": 33092,
+    "n_fit": 26473,
+    "n_valid": 6619,
+    "n_test_sealed": 8273,
+    "pos_rate_train": 29.79,
+    "pos_rate_test": 29.8
+  },
+  "rule": {
+    "median_duration_finish": 8.91,
+    "accuracy": 0.8201,
+    "precision": 0.9159,
+    "recall": 0.4361,
+    "f1": 0.5909,
+    "auc": 0.7096,
+    "pr_auc": 0.5674,
+    "tn": 4568,
+    "fp": 79,
+    "fn": 1112,
+    "tp": 860
+  },
+  "default_models": [
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8746,
+      "precision": 0.8015,
+      "recall": 0.7698,
+      "f1": 0.7853,
+      "auc": 0.9414,
+      "pr_auc": 0.8771,
+      "tn": 4271,
+      "fp": 376,
+      "fn": 454,
+      "tp": 1518,
+      "model": "逻辑回归"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8575,
+      "precision": 0.7804,
+      "recall": 0.7262,
+      "f1": 0.7523,
+      "auc": 0.9168,
+      "pr_auc": 0.824,
+      "tn": 4244,
+      "fp": 403,
+      "fn": 540,
+      "tp": 1432,
+      "model": "KNN"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8214,
+      "precision": 0.6925,
+      "recall": 0.7206,
+      "f1": 0.7063,
+      "auc": 0.7924,
+      "pr_auc": 0.5821,
+      "tn": 4016,
+      "fp": 631,
+      "fn": 551,
+      "tp": 1421,
+      "model": "决策树"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8563,
+      "precision": 0.7644,
+      "recall": 0.7485,
+      "f1": 0.7563,
+      "auc": 0.9289,
+      "pr_auc": 0.8474,
+      "tn": 4192,
+      "fp": 455,
+      "fn": 496,
+      "tp": 1476,
+      "model": "随机森林"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8725,
+      "precision": 0.7928,
+      "recall": 0.7743,
+      "f1": 0.7835,
+      "auc": 0.9411,
+      "pr_auc": 0.876,
+      "tn": 4248,
+      "fp": 399,
+      "fn": 445,
+      "tp": 1527,
+      "model": "直方图梯度提升"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8752,
+      "precision": 0.7929,
+      "recall": 0.7865,
+      "f1": 0.7897,
+      "auc": 0.9427,
+      "pr_auc": 0.8768,
+      "tn": 4242,
+      "fp": 405,
+      "fn": 421,
+      "tp": 1551,
+      "model": "AdaBoost"
+    }
+  ],
+  "tuning": [
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8563,
+      "precision": 0.7644,
+      "recall": 0.7485,
+      "f1": 0.7563,
+      "auc": 0.9289,
+      "pr_auc": 0.8474,
+      "tn": 4192,
+      "fp": 455,
+      "fn": 496,
+      "tp": 1476,
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "label": "300/不限/1"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.866,
+      "precision": 0.807,
+      "recall": 0.7231,
+      "f1": 0.7628,
+      "auc": 0.9306,
+      "pr_auc": 0.8548,
+      "tn": 4306,
+      "fp": 341,
+      "fn": 546,
+      "tp": 1426,
+      "n_estimators": 100,
+      "max_depth": 8,
+      "min_samples_leaf": 1,
+      "label": "100/8/1"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8645,
+      "precision": 0.8052,
+      "recall": 0.7191,
+      "f1": 0.7597,
+      "auc": 0.9315,
+      "pr_auc": 0.8577,
+      "tn": 4304,
+      "fp": 343,
+      "fn": 554,
+      "tp": 1418,
+      "n_estimators": 300,
+      "max_depth": 8,
+      "min_samples_leaf": 1,
+      "label": "300/8/1"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8701,
+      "precision": 0.7929,
+      "recall": 0.7632,
+      "f1": 0.7778,
+      "auc": 0.938,
+      "pr_auc": 0.8682,
+      "tn": 4254,
+      "fp": 393,
+      "fn": 467,
+      "tp": 1505,
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 5,
+      "label": "300/不限/5"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8684,
+      "precision": 0.7987,
+      "recall": 0.7465,
+      "f1": 0.7717,
+      "auc": 0.9356,
+      "pr_auc": 0.8654,
+      "tn": 4276,
+      "fp": 371,
+      "fn": 500,
+      "tp": 1472,
+      "n_estimators": 500,
+      "max_depth": 12,
+      "min_samples_leaf": 3,
+      "label": "500/12/3"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8696,
+      "precision": 0.7939,
+      "recall": 0.7596,
+      "f1": 0.7764,
+      "auc": 0.937,
+      "pr_auc": 0.8672,
+      "tn": 4258,
+      "fp": 389,
+      "fn": 474,
+      "tp": 1498,
+      "n_estimators": 300,
+      "max_depth": 16,
+      "min_samples_leaf": 10,
+      "label": "300/16/10"
+    }
+  ],
+  "best_params": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 5
+  },
+  "schemes": [
+    {
+      "threshold": 0.5,
+      "accuracy": 0.87,
+      "precision": 0.7942,
+      "recall": 0.7661,
+      "f1": 0.7799,
+      "auc": 0.938,
+      "pr_auc": 0.8702,
+      "tn": 3366,
+      "fp": 314,
+      "fn": 370,
+      "tp": 1212,
+      "eval_rows": 5262,
+      "fit_rows": 21232,
+      "scheme": "A 全量含 unknown"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8701,
+      "precision": 0.7929,
+      "recall": 0.7632,
+      "f1": 0.7778,
+      "auc": 0.938,
+      "pr_auc": 0.8682,
+      "tn": 4254,
+      "fp": 393,
+      "fn": 467,
+      "tp": 1505,
+      "eval_rows": 6619,
+      "fit_rows": 26473,
+      "scheme": "B 剔除 unknown"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8544,
+      "precision": 0.8166,
+      "recall": 0.8641,
+      "f1": 0.8397,
+      "auc": 0.9339,
+      "pr_auc": 0.9097,
+      "tn": 1713,
+      "fp": 310,
+      "fn": 217,
+      "tp": 1380,
+      "eval_rows": 3620,
+      "fit_rows": 14150,
+      "scheme": "C 负样本欠采样 1:1"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8534,
+      "precision": 0.7851,
+      "recall": 0.7425,
+      "f1": 0.7632,
+      "auc": 0.9241,
+      "pr_auc": 0.8567,
+      "tn": 3360,
+      "fp": 352,
+      "fn": 446,
+      "tp": 1286,
+      "eval_rows": 5444,
+      "fit_rows": 21672,
+      "scheme": "D SMOTE 正样本 1:1"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8631,
+      "precision": 0.786,
+      "recall": 0.7308,
+      "f1": 0.7574,
+      "auc": 0.9302,
+      "pr_auc": 0.8535,
+      "tn": 5368,
+      "fp": 481,
+      "fn": 651,
+      "tp": 1767,
+      "eval_rows": 8267,
+      "fit_rows": 33098,
+      "scheme": "E 时间切分"
+    }
+  ],
+  "base_on_valid": {
+    "threshold": 0.5,
+    "accuracy": 0.8701,
+    "precision": 0.7929,
+    "recall": 0.7632,
+    "f1": 0.7778,
+    "auc": 0.938,
+    "pr_auc": 0.8682,
+    "tn": 4254,
+    "fp": 393,
+    "fn": 467,
+    "tp": 1505
+  },
+  "threshold_scan": {
+    "best_thr": 0.41,
+    "best_f1": 0.7911,
+    "default_f1": 0.7778
+  },
+  "cases": [
+    {
+      "user_id": "U017875",
+      "course_id": "C18",
+      "age": 16,
+      "gender": "女",
+      "education": "大专",
+      "device_type": "手机",
+      "watch_duration": 7.71,
+      "submit_homework": 0,
+      "join_discuss": 1,
+      "y_true": 1,
+      "prob": 0.381,
+      "note": "临界漏判：真实完成，但概率落在阈值下方，不会被预警"
+    },
+    {
+      "user_id": "U010850",
+      "course_id": "C09",
+      "age": 33,
+      "gender": "男",
+      "education": "大专",
+      "device_type": "电脑",
+      "watch_duration": 12.25,
+      "submit_homework": 1,
+      "join_discuss": 1,
+      "y_true": 0,
+      "prob": 0.9098,
+      "note": "高置信误判：作业与讨论都参与，却没有完成"
+    },
+    {
+      "user_id": "U019352",
+      "course_id": "C08",
+      "age": 37,
+      "gender": "男",
+      "education": "本科",
+      "device_type": "手机",
+      "watch_duration": 9.57,
+      "submit_homework": 0,
+      "join_discuss": 0,
+      "y_true": 1,
+      "prob": 0.4119,
+      "note": "临界命中：概率刚过阈值，预警成立但余量很小"
+    }
+  ],
+  "threshold_curve": [
+    {
+      "thr": 0.1,
+      "precision": 0.5195,
+      "recall": 0.9777,
+      "f1": 0.6785
+    },
+    {
+      "thr": 0.12,
+      "precision": 0.5435,
+      "recall": 0.9726,
+      "f1": 0.6973
+    },
+    {
+      "thr": 0.14,
+      "precision": 0.5645,
+      "recall": 0.963,
+      "f1": 0.7118
+    },
+    {
+      "thr": 0.16,
+      "precision": 0.5842,
+      "recall": 0.9539,
+      "f1": 0.7246
+    },
+    {
+      "thr": 0.18,
+      "precision": 0.6055,
+      "recall": 0.9447,
+      "f1": 0.738
+    },
+    {
+      "thr": 0.2,
+      "precision": 0.6206,
+      "recall": 0.9366,
+      "f1": 0.7466
+    },
+    {
+      "thr": 0.22,
+      "precision": 0.635,
+      "recall": 0.928,
+      "f1": 0.754
+    },
+    {
+      "thr": 0.24,
+      "precision": 0.6483,
+      "recall": 0.9209,
+      "f1": 0.7609
+    },
+    {
+      "thr": 0.26,
+      "precision": 0.6621,
+      "recall": 0.9123,
+      "f1": 0.7673
+    },
+    {
+      "thr": 0.28,
+      "precision": 0.6744,
+      "recall": 0.9031,
+      "f1": 0.7722
+    },
+    {
+      "thr": 0.3,
+      "precision": 0.6844,
+      "recall": 0.8895,
+      "f1": 0.7735
+    },
+    {
+      "thr": 0.32,
+      "precision": 0.6974,
+      "recall": 0.8788,
+      "f1": 0.7777
+    },
+    {
+      "thr": 0.34,
+      "precision": 0.7072,
+      "recall": 0.8707,
+      "f1": 0.7805
+    },
+    {
+      "thr": 0.36,
+      "precision": 0.7177,
+      "recall": 0.856,
+      "f1": 0.7808
+    },
+    {
+      "thr": 0.38,
+      "precision": 0.7316,
+      "recall": 0.8474,
+      "f1": 0.7852
+    },
+    {
+      "thr": 0.4,
+      "precision": 0.7482,
+      "recall": 0.8377,
+      "f1": 0.7904
+    },
+    {
+      "thr": 0.42,
+      "precision": 0.7575,
+      "recall": 0.8205,
+      "f1": 0.7877
+    },
+    {
+      "thr": 0.44,
+      "precision": 0.7666,
+      "recall": 0.8063,
+      "f1": 0.786
+    },
+    {
+      "thr": 0.46,
+      "precision": 0.7762,
+      "recall": 0.7931,
+      "f1": 0.7845
+    },
+    {
+      "thr": 0.48,
+      "precision": 0.787,
+      "recall": 0.7794,
+      "f1": 0.7832
+    },
+    {
+      "thr": 0.5,
+      "precision": 0.7929,
+      "recall": 0.7632,
+      "f1": 0.7778
+    },
+    {
+      "thr": 0.52,
+      "precision": 0.8035,
+      "recall": 0.7424,
+      "f1": 0.7717
+    },
+    {
+      "thr": 0.54,
+      "precision": 0.8114,
+      "recall": 0.7287,
+      "f1": 0.7678
+    },
+    {
+      "thr": 0.56,
+      "precision": 0.8255,
+      "recall": 0.7079,
+      "f1": 0.7622
+    },
+    {
+      "thr": 0.58,
+      "precision": 0.8331,
+      "recall": 0.6962,
+      "f1": 0.7586
+    },
+    {
+      "thr": 0.6,
+      "precision": 0.8435,
+      "recall": 0.678,
+      "f1": 0.7518
+    },
+    {
+      "thr": 0.62,
+      "precision": 0.8538,
+      "recall": 0.6572,
+      "f1": 0.7427
+    },
+    {
+      "thr": 0.64,
+      "precision": 0.866,
+      "recall": 0.6425,
+      "f1": 0.7377
+    },
+    {
+      "thr": 0.66,
+      "precision": 0.8783,
+      "recall": 0.6187,
+      "f1": 0.726
+    },
+    {
+      "thr": 0.68,
+      "precision": 0.8896,
+      "recall": 0.6045,
+      "f1": 0.7198
+    },
+    {
+      "thr": 0.7,
+      "precision": 0.8989,
+      "recall": 0.5771,
+      "f1": 0.7029
+    },
+    {
+      "thr": 0.72,
+      "precision": 0.9084,
+      "recall": 0.5532,
+      "f1": 0.6877
+    },
+    {
+      "thr": 0.74,
+      "precision": 0.9149,
+      "recall": 0.5289,
+      "f1": 0.6703
+    },
+    {
+      "thr": 0.76,
+      "precision": 0.9247,
+      "recall": 0.5046,
+      "f1": 0.6529
+    },
+    {
+      "thr": 0.78,
+      "precision": 0.9281,
+      "recall": 0.4716,
+      "f1": 0.6254
+    },
+    {
+      "thr": 0.8,
+      "precision": 0.9382,
+      "recall": 0.4386,
+      "f1": 0.5978
+    },
+    {
+      "thr": 0.82,
+      "precision": 0.9476,
+      "recall": 0.4031,
+      "f1": 0.5656
+    },
+    {
+      "thr": 0.84,
+      "precision": 0.952,
+      "recall": 0.3722,
+      "f1": 0.5352
+    },
+    {
+      "thr": 0.86,
+      "precision": 0.9616,
+      "recall": 0.3301,
+      "f1": 0.4915
+    },
+    {
+      "thr": 0.88,
+      "precision": 0.9643,
+      "recall": 0.2875,
+      "f1": 0.443
+    },
+    {
+      "thr": 0.9,
+      "precision": 0.9652,
+      "recall": 0.2388,
+      "f1": 0.3829
+    }
+  ],
+  "improve": {
+    "balanced": {
+      "threshold": 0.5,
+      "accuracy": 0.8547,
+      "precision": 0.7083,
+      "recall": 0.8707,
+      "f1": 0.7812,
+      "auc": 0.9382,
+      "pr_auc": 0.8654,
+      "tn": 3940,
+      "fp": 707,
+      "fn": 255,
+      "tp": 1717,
+      "miss_high_duration": 31
+    },
+    "threshold": {
+      "threshold": 0.41,
+      "accuracy": 0.8693,
+      "precision": 0.7552,
+      "recall": 0.8306,
+      "f1": 0.7911,
+      "auc": 0.938,
+      "pr_auc": 0.8682,
+      "tn": 4116,
+      "fp": 531,
+      "fn": 334,
+      "tp": 1638,
+      "candidates": 91
+    },
+    "voting": {
+      "threshold": 0.5,
+      "accuracy": 0.8726,
+      "precision": 0.7976,
+      "recall": 0.7672,
+      "f1": 0.7821,
+      "auc": 0.9412,
+      "pr_auc": 0.8765,
+      "tn": 4263,
+      "fp": 384,
+      "fn": 459,
+      "tp": 1513
+    },
+    "voting_thr": {
+      "threshold": 0.41,
+      "accuracy": 0.8686,
+      "precision": 0.753,
+      "recall": 0.8316,
+      "f1": 0.7904,
+      "auc": 0.9412,
+      "pr_auc": 0.8765,
+      "tn": 4109,
+      "fp": 538,
+      "fn": 332,
+      "tp": 1640
+    }
+  },
+  "selected": {
+    "params": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 5
+    },
+    "threshold": 0.41,
+    "class_weight": null,
+    "note": "B 训练集 + 入选参数 + 阈值调整"
+  },
+  "stability": {
+    "rows": [
+      {
+        "seed": 42,
+        "initial_f1": 0.7563,
+        "final_f1": 0.7911
+      },
+      {
+        "seed": 7,
+        "initial_f1": 0.7596,
+        "final_f1": 0.792
+      },
+      {
+        "seed": 2024,
+        "initial_f1": 0.7598,
+        "final_f1": 0.7893
+      },
+      {
+        "seed": 1234,
+        "initial_f1": 0.761,
+        "final_f1": 0.7875
+      },
+      {
+        "seed": 8888,
+        "initial_f1": 0.7611,
+        "final_f1": 0.7897
+      }
+    ],
+    "initial_mean": 0.7596,
+    "initial_std": 0.0017,
+    "final_mean": 0.7899,
+    "final_std": 0.0015
+  },
+  "final_test_b": {
+    "threshold": 0.41,
+    "accuracy": 0.8649,
+    "precision": 0.7497,
+    "recall": 0.8203,
+    "f1": 0.7834,
+    "auc": 0.9367,
+    "pr_auc": 0.8666,
+    "tn": 5133,
+    "fp": 675,
+    "fn": 443,
+    "tp": 2022
+  },
+  "final_test_b_default": {
+    "threshold": 0.5,
+    "accuracy": 0.8707,
+    "precision": 0.8029,
+    "recall": 0.7501,
+    "f1": 0.7756,
+    "auc": 0.9367,
+    "pr_auc": 0.8666,
+    "tn": 5354,
+    "fp": 454,
+    "fn": 616,
+    "tp": 1849
+  },
+  "final_test_e": {
+    "threshold": 0.41,
+    "accuracy": 0.8581,
+    "precision": 0.7414,
+    "recall": 0.7907,
+    "f1": 0.7653,
+    "auc": 0.9302,
+    "pr_auc": 0.8535,
+    "tn": 5182,
+    "fp": 667,
+    "fn": 506,
+    "tp": 1912
+  },
+  "feature_importance": [
+    {
+      "feature": "watch_duration",
+      "importance": 0.532914
+    },
+    {
+      "feature": "submit_homework",
+      "importance": 0.235524
+    },
+    {
+      "feature": "join_discuss",
+      "importance": 0.09108
+    },
+    {
+      "feature": "age",
+      "importance": 0.03866
+    },
+    {
+      "feature": "course_id_C08",
+      "importance": 0.010906
+    },
+    {
+      "feature": "education_本科",
+      "importance": 0.005436
+    },
+    {
+      "feature": "course_id_C11",
+      "importance": 0.005034
+    },
+    {
+      "feature": "gender_男",
+      "importance": 0.005008
+    },
+    {
+      "feature": "device_type_手机",
+      "importance": 0.004909
+    },
+    {
+      "feature": "gender_女",
+      "importance": 0.004862
+    },
+    {
+      "feature": "device_type_电脑",
+      "importance": 0.004769
+    },
+    {
+      "feature": "education_大专",
+      "importance": 0.00465
+    }
+  ],
+  "deploy_parity": {
+    "max_abs_diff_vs_final": 0.0,
+    "f1": 0.7834
+  },
+  "artifacts": {
+    "final_model_mb": 14.74,
+    "deploy_model_mb": 14.74
+  },
+  "elapsed_sec": 101.0
+}

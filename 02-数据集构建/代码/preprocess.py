@@ -18,7 +18,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data"
+DATA_DIR = BASE_DIR.parent / "01-选题与采集" / "data"
 OUT_DIR = BASE_DIR / "outputs"
 
 TARGET = "finish_status"

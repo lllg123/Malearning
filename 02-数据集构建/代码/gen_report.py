@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-生成实验报告 docx
+生成阶段二实验报告 docx
 输入：outputs/split_record.json、outputs/dataset_summary.csv、outputs/dataset_b.csv（数据就位时）
-输出：report/实验报告_课程完成率预测.docx，以及 outputs/fig_*.png
+输出：本阶段目录下的 实验报告_课程完成率预测.docx，以及 outputs/fig_*.png
 
 数据就位（outputs/ 下有三个产物文件）时输出含实测统计与图表的完整版；
 未就位时输出流程与设计版，不写入任何未经运行验证的统计数字。
@@ -23,7 +23,7 @@ from docx.oxml.ns import qn
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(BASE, "outputs")
-REPORT = os.path.join(BASE, "report")
+REPORT = BASE
 os.makedirs(REPORT, exist_ok=True)
 
 TARGET = "finish_status"

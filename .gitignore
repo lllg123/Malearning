@@ -1,0 +1,35 @@
+# 原始数据与生成的大体量数据集不入库（课程数据不可再分发，见各阶段 README）
+/01-选题与采集/data/*.csv
+/02-数据集构建/outputs/dataset_*.csv
+/03-建模实验/outputs/predictions_test.csv
+bike_demand_project/data/*.csv
+bike_demand_project/outputs/bike_feature.csv
+bike_demand_project/outputs/predictions_test.csv
+
+# PyInstaller 产物（保留 build 下的打包脚本与 installer.iss）
+/04-软件交付/代码/dist/
+/04-软件交付/代码/build/学习预警助手/
+*.spec
+
+# 安装包二进制不入库（52 MB，可用 build\build_installer.ps1 重新生成）
+/04-软件交付/安装程序/*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时文件
+*.tmp
+*.log
+~$*

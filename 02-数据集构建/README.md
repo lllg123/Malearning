@@ -14,32 +14,30 @@
 ## 二、目录结构
 
 ```
-course_completion_project/
-├── code/
+02-数据集构建/
+├── 代码/
 │   ├── preprocess.py            # 清洗、多源整合、生成候选数据集 A—E
-│   └── gen_report.py            # 绘制图表、生成实验报告 docx
-├── data/                        # 原始数据（课程方提供，不入库）
-│   ├── user_info.csv
-│   └── course_behavior.csv
-├── outputs/                     # 全部生成结果（不入库，可随时重跑）
+│   ├── gen_report.py            # 绘制图表、生成本阶段实验报告 docx
+│   └── requirements.txt
+├── outputs/                     # 全部生成结果（数据集 csv 不入库，可随时重跑）
 │   ├── dataset_a~e_train/test.csv
 │   ├── dataset_b.csv
 │   ├── dataset_summary.csv      # 各数据集样本量与正样本占比汇总
-│   └── split_record.json        # 清洗统计、划分方式、时间切分点
-├── report/
-│   └── 实验报告_课程完成率预测.docx
-├── requirements.txt
-├── .gitignore
+│   ├── split_record.json        # 清洗统计、划分方式、时间切分点
+│   └── fig_1_pipeline.png
+├── 实验报告_课程完成率预测.docx
 └── README.md
 ```
 
+> 原始数据放在上一级 `01-选题与采集\data\`；本阶段只负责清洗与切分。
+
 ## 三、运行方式
 
-```bash
-pip install -r requirements.txt
+```powershell
+pip install -r 代码\requirements.txt
 
-python code/preprocess.py      # 1. 读取 + 清洗 + 整合 -> outputs/
-python code/gen_report.py      # 2. 出图 + 生成报告 -> outputs/fig_*.png、report/*.docx
+python 代码\preprocess.py      # 1. 读取 + 清洗 + 整合 -> outputs\
+python 代码\gen_report.py      # 2. 出图 + 生成报告 -> outputs\fig_*.png、实验报告_课程完成率预测.docx
 ```
 
 脚本按“读取 → 清洗 → 合并 → 生成 A—E → 写汇总”五步执行，结束时在终端打印各数据集样本量与正样本占比。

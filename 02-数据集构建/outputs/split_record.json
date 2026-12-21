@@ -1,0 +1,84 @@
+{
+  "task": "predict_course_completion",
+  "target": "finish_status",
+  "random_state": 42,
+  "test_size": 0.2,
+  "clean_stats": {
+    "user_raw": 20120,
+    "behavior_raw": 44252,
+    "behavior_dup_removed": 150,
+    "education_filled_unknown": 1000,
+    "age_missing_dropped": 120,
+    "watch_duration_negative_fixed": 60,
+    "learn_date_invalid_dropped": 30,
+    "user_clean": 20000,
+    "behavior_clean": 44072,
+    "merged_total": 43642,
+    "unmatched_dropped": 430
+  },
+  "datasets": [
+    {
+      "dataset": "A",
+      "desc": "全量样本，含 unknown，未采样，随机 8:2",
+      "total": 43642,
+      "train": 34913,
+      "test": 8729,
+      "pos_rate": 29.8
+    },
+    {
+      "dataset": "B",
+      "desc": "剔除 unknown，未采样，随机 8:2",
+      "total": 41365,
+      "train": 33092,
+      "test": 8273,
+      "pos_rate": 29.79
+    },
+    {
+      "dataset": "C",
+      "desc": "B + 负样本欠采样至 1:1，随机 8:2",
+      "total": 24646,
+      "train": 19716,
+      "test": 4930,
+      "pos_rate": 50.0
+    },
+    {
+      "dataset": "D",
+      "desc": "B + SMOTE 正样本至 1:1，随机 8:2（无 learn_date）",
+      "total": 58084,
+      "train": 46467,
+      "test": 11617,
+      "pos_rate": 50.0
+    },
+    {
+      "dataset": "E",
+      "desc": "B + 按 learn_date 时间 8:2 切分",
+      "total": 41365,
+      "train": 33098,
+      "test": 8267,
+      "pos_rate": 29.79
+    }
+  ],
+  "design": {
+    "A": {
+      "rule": "all_samples",
+      "split": "random_8_2"
+    },
+    "B": {
+      "rule": "drop_unknown",
+      "split": "random_8_2"
+    },
+    "C": {
+      "rule": "undersample_negative_1_1",
+      "split": "random_8_2"
+    },
+    "D": {
+      "rule": "smote_positive_1_1",
+      "split": "random_8_2",
+      "note": "合成样本无真实时间，输出不含 learn_date"
+    },
+    "E": {
+      "rule": "time_split_8_2",
+      "split_time": "2025-09-25 00:00:00"
+    }
+  }
+}
